@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import traceback
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL = "skills/jbelly-ui"
@@ -32,11 +33,15 @@ SKIPPED = "skipped"
 SITE_VARIANTS = ",#dark=1,#theme=theme-editorial,#theme=theme-clinic&dark=1,#lang=ar,#lang=ar&dark=1"
 
 
+def capture(*command):
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+    return subprocess.run(command, cwd=ROOT, env=env, text=True, encoding="utf-8", errors="replace",
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+
 def sh(*command, quiet=False):
     """Run one command from the root. True when it exits with 0; its output is shown when it does not."""
-    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
-    done = subprocess.run(command, cwd=ROOT, env=env, text=True, encoding="utf-8", errors="replace",
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    done = capture(*command)
     if done.returncode != 0 or not quiet:
         print(done.stdout.rstrip())
     if done.returncode != 0:
@@ -100,11 +105,23 @@ def lint_and_preflight():
                  + [py(TOOLS + "preflight.py", page, quiet=True) for page in pages])
 
 
+def state():
+    """What was checked: the commit, and how many files differ from it."""
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True,
+                            stdout=subprocess.PIPE, check=True).stdout.strip()
+    return "commit %s, %d uncommitted file(s)" % (commit, len(tree().splitlines()))
+
+
 def generated():
     paths = ["dist", SKILL + "/assets/tokens.json"]
     if not every([py(TOOLS + "build_dist.py", quiet=True), py(TOOLS + "export_tokens.py", quiet=True)]):
         return False
-    return sh("git", "diff", "--exit-code", "--stat", "--", *paths, quiet=True)
+    # `git diff` says nothing of a file git does not know, such as a new one in dist/ nobody committed.
+    new = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", *paths], cwd=ROOT,
+                         text=True, stdout=subprocess.PIPE, check=True).stdout.split()
+    for path in new:
+        print("    generated and not committed: " + path)
+    return sh("git", "diff", "--exit-code", "--stat", "--", *paths, quiet=True) and not new
 
 
 def page_from_spec():
@@ -158,6 +175,23 @@ def controls():
     return every(py(TOOLS + "check_controls.py", page, quiet=True) for page in shells())
 
 
+def smoke():
+    """A step the smoke test left out makes the whole of it a skip: it passes over them in silence."""
+    done = capture(sys.executable, "tests/smoke.py")
+    left_out = [line for line in done.stdout.splitlines() if line.startswith("[SKIP]")]
+    print("\n".join(left_out) if done.returncode == 0 else done.stdout.rstrip())
+    return False if done.returncode != 0 else SKIPPED if left_out else True
+
+
+def guarded(check):
+    """A check that breaks is a failed check, and the ones after it still run."""
+    try:
+        return check()
+    except Exception:
+        traceback.print_exc(file=sys.stdout)
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--offline", action="store_true", help="leave out this project's published links")
@@ -174,20 +208,21 @@ def main():
         ("every shipped demo reads in every personality, light and dark", rendered(themes)),
         ("the project's own site passes the project's own checks", rendered(own_site)),
         ("every control in every shipped demo does something", rendered(controls)),
-        ("smoke test: build, render, verify", rendered(lambda: py("tests/smoke.py", quiet=True))),
+        ("smoke test: build, render, verify", rendered(smoke)),
         ("every link this project publishes resolves",
          lambda: SKIPPED if args.offline else py("scripts/check_links.py", quiet=True)),
     ]
     results = []
+    print(state())
     for name, check in checks:
         print("--- " + name, flush=True)
-        outcome = check()
+        outcome = guarded(check)
         results.append((name, "SKIP" if outcome == SKIPPED else "pass" if outcome else "FAIL"))
     if args.external:
         print("--- links to other people's sites (reported, never a failure)")
         py("scripts/check_links.py", "--external")
 
-    print()
+    print("\n" + state())
     for name, verdict in results:
         print(verdict + "  " + name)
     verdicts = [verdict for _, verdict in results]

@@ -181,12 +181,13 @@ ok &= _graded == "OK"
 # driven, control by control, in a real browser.
 _cc = subprocess.run([sys.executable, os.path.join(SK, "scripts", "check_controls.py"), page],
                      capture_output=True, text=True)
-if _cc.returncode == 2:
-    print("[SKIP] check_controls.py: no renderer (install Playwright or Chrome)")
-    print("    " + (_cc.stderr or "").strip().splitlines()[-1][:120] if _cc.stderr.strip() else "")
+# It exits with 2 without Playwright, and also when the page would not open or had nothing to drive:
+# only the first is a skip.
+if _cc.returncode == 2 and "needs Playwright" in (_cc.stderr or ""):
+    print("[SKIP] check_controls.py: no renderer (install Playwright)")
 else:
     print("[" + ("OK" if _cc.returncode == 0 else "FAIL") + "] every control in the built page does something")
-    for _l in (_cc.stdout or "").strip().splitlines()[-6:]:
+    for _l in ((_cc.stdout or "") + (_cc.stderr or "")).strip().splitlines()[-6:]:
         print("    " + _l)
     ok &= _cc.returncode == 0
 
