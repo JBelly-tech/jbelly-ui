@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**No CI service.** The GitHub Actions workflow is gone; `python scripts/check.py` runs the same checks
+on your own machine, says SKIP for one it cannot run, and the smoke test fails if a workflow comes
+back. What is lost: every push no longer proves macOS, Linux and Python 3.9.
+
 **The accessibility defects that make up most of the real ones are now caught by a script, and
 the app demo had five of them.** WebAIM's yearly sweep of the top million home pages finds the same
 handful of failures on most of them: fields without a label, images without `alt`, links and

@@ -2,7 +2,7 @@
 
 > **Public beta.** The system, recipes and scripts are complete and measured on a handful of briefs with one model family. What the beta tests is the claim that it works well in *every* agent and model. Try it on your own screens and report with the [issue templates](.github/ISSUE_TEMPLATE/); bad results are the most useful. Fork freely (MIT). Versions: [`CHANGELOG.md`](CHANGELOG.md).
 
-[![ci](https://github.com/JBelly-tech/jbelly-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JBelly-tech/jbelly-ui/actions/workflows/ci.yml) · MIT · Agent Skills format · Python 3.9+ tooling, no dependencies
+MIT · Agent Skills format · Python 3.9+ tooling, no dependencies
 
 **Live demos:** [app shell](https://jbelly-tech.github.io/jbelly-ui/skills/jbelly-ui/assets/app-shell.html) · [storefront](https://jbelly-tech.github.io/jbelly-ui/skills/jbelly-ui/assets/commerce-shell.html) · [landing page](https://jbelly-tech.github.io/jbelly-ui/skills/jbelly-ui/assets/landing-shell.html) · [pricing page](https://jbelly-tech.github.io/jbelly-ui/skills/jbelly-ui/assets/pricing-shell.html)
 [Cost, measured](COST.md) · [Recorded runs](evals/records/) · [Roadmap](docs/roadmap.md)
@@ -37,7 +37,7 @@ light, dark and RTL, collects console errors, fails on horizontal overflow, runs
 runs a pre-flight that checks page structure, the tells that make a page read as AI-generated, and
 the WCAG contrast of every colour role the markup paints text with. A second call drives every
 control in the page and fails on any that does nothing. Every one of those checks exits non-zero
-when it fails, and CI runs them on every push — including against this project's own website.
+when it fails, and `python scripts/check.py` runs them all before every push — including against this project's own website.
 
 **3. Two products cannot ship the same page by accident.** The personality step is mandatory and
 persisted: eight dials, six presets, written to `design/personality.md` before any code, and every
@@ -157,7 +157,7 @@ Every capture on this page is taken from the shells themselves by
 | `evals/` | 12 fixed briefs (incl. RTL Arabic, mobile, dark-first, empty states) and 24 trigger / no-trigger prompts |
 | `dist/` | Generated delivery tiers: `AGENTS.md` (rules-file tools) and `jbelly-ui-prompt.md` (chat-only tools) |
 | `docs/` | `compatibility.md` (agents, models, install paths), `roadmap.md`, showcase captures |
-| `tests/smoke.py` · `.github/workflows/ci.yml` | What CI runs on every push: frontmatter limits, lint, pre-flight, dist drift, build + render + verify |
+| `scripts/check.py` · `tests/smoke.py` | Every check in one local command, run before a push: frontmatter limits, lint, pre-flight, dist drift, build + render + verify |
 
 ## What was tested, honestly
 
