@@ -764,7 +764,7 @@ html[data-ready] .arrives {
     <p class="sub" data-i18n="shop-p2">None of that is a promise. <code>check_controls.py</code> drives every button,
     link, field and select in a real browser and fails on any control that produces no change at all
     — no DOM mutation, no navigation, no focus move, no animation, no scroll. On this file that is
-    <strong>30 controls driven, 0 dead</strong>, and it runs in CI against all four demos.</p>
+    <strong>30 controls driven, 0 dead</strong>, and <code>scripts/check.py</code> runs it against all four demos.</p>
     <div class="row">
       <a class="btn" href="skills/jbelly-ui/assets/commerce-shell.html" data-i18n="shop-cta">Open the storefront</a>
       <a class="btn" href="skills/jbelly-ui/assets/commerce-shell.html#dir=rtl" data-i18n="shop-rtl">Open it in Arabic</a>
@@ -986,7 +986,7 @@ python skills/jbelly-ui/scripts/verify_page.py out.html --variants ",#dark=1,#di
     no trackers. It remembers three things in your browser — the preset, the mode and the language —
     and the only third-party requests are the font files. It is built from the tokens at the top of
     its own source, and the project's <code>preflight.py</code> and <code>lint_tokens.py</code> run
-    against it in CI.</p>
+    against it before every push.</p>
   </div>
 </footer>
 <!-- The Arabic edition of this page, as markup rather than as strings in a script: every entry
@@ -1054,7 +1054,7 @@ python skills/jbelly-ui/scripts/verify_page.py out.html --variants ",#dark=1,#di
   <div data-for="shop-p2">ولا شيء من هذا وعد. <code>check_controls.py</code> يقود كل زر ورابط وحقل
   وقائمة في متصفح حقيقي، ويفشل عند أي عنصر لا ينتج عنه تغيير البتّة — لا تعديل في DOM، ولا تنقّل، ولا
   انتقال تركيز، ولا حركة، ولا تمرير. على هذا الملف: <strong>30 عنصراً مُقاداً، و0 ميت</strong>،
-  والفحص يعمل في CI على الديموهات الأربعة كلها.</div>
+  و<code>scripts/check.py</code> يشغّل الفحص على الديموهات الأربعة كلها.</div>
   <div data-for="shop-cta">افتح المتجر</div>
   <div data-for="shop-rtl" data-href="skills/jbelly-ui/assets/commerce-shell.html#dir=ltr">افتحه بالإنجليزية</div>
   <div data-for="shop-shot" data-alt="المتجر: شريط مرشّحات فيه الفئة والسعر والتوفّر، وشبكة منتجات مع
@@ -1191,7 +1191,7 @@ python skills/jbelly-ui/scripts/verify_page.py out.html --variants ",#dark=1,#di
   <div data-for="foot-p2">هذه الصفحة ملف HTML ثابت واحد: بلا خطوة بناء، وبلا إطار، وبلا تحليلات ولا
   متتبّعات. تتذكّر ثلاثة أشياء في متصفحك — الإعداد، والوضع، واللغة — وطلبات الطرف الثالث الوحيدة فيها
   هي ملفات الخطوط. وهي مبنيّة من التوكِنات في أعلى مصدرها، ويعمل عليها <code>preflight.py</code>
-  و<code>lint_tokens.py</code> الخاصان بالمشروع داخل CI.</div>
+  و<code>lint_tokens.py</code> الخاصان بالمشروع قبل كل دفع.</div>
 </template>
 <script>
 (function () {
