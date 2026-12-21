@@ -56,11 +56,13 @@ them has a Python twin that is the same tool. On macOS and Linux the
 terminal is the interface, so **every script answers `--help`** with what it
 does, how to call it and what its exit codes mean, and does nothing else.
 
-This is checked rather than promised: CI runs the whole script set on
-**macOS, Linux and Windows**, on Python 3.9 as well as 3.12 — `--help` on
+This is checked rather than promised: `python scripts/check.py` runs the whole
+script set on the machine and the Python it is started with — `--help` on
 every script (and fails if one of them writes a file while doing it), the
 token lint and pre-flight on every shipped page, a page built from a spec,
-the generated files byte-compared, and both installers.
+the generated files byte-compared, and that platform's installer. Until
+2026-12-21 hosted runs did it on **macOS, Linux and Windows**, on Python 3.9 as
+well as 3.12; a change since then is proven only where it was run.
 
 ## Stacks
 

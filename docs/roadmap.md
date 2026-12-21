@@ -8,7 +8,7 @@ What the beta still has to prove, in the order it will be done. Each item lands 
 | 2 | **Cross-agent runs**: the same brief in at least three agents that read the Agent Skills format, plus the two `dist/` tiers in a chat-only tool | Recorded runs for each agent, with `timing.json` |
 | 3 | **Blind rating**: pairs of screens built with and without the skill, rated by people who do not know which is which | Ratings and method published with the runs |
 | 4 | **Generator widgets**: heatmap, kanban, task list and notification drawer as spec options in `scripts/build-screen.py`, so a complex console needs no model-written markup | Complex-console brief at or under 120K tokens with the same grade |
-| 5 | **Accessibility in CI**: an axe-core pass on the demo and on every smoke-test page | CI fails on a new violation |
+| 5 | **Accessibility in the checks**: an axe-core pass on the demo and on every smoke-test page | `scripts/check.py` fails on a new violation |
 | 6 | **Trigger precision**: `evals/trigger-prompts.json` measured against the `description` | 90% correct both ways or better, recorded in `evals/README.md` |
 
 Ideas and reports go through the [issue templates](../.github/ISSUE_TEMPLATE/); a report with a screenshot and the verdict lines is worth more than a feature request.

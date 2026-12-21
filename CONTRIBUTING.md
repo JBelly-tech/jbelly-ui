@@ -31,7 +31,7 @@ run you share makes the next version better.
 
 - Source of truth is `skills/jbelly-ui/`. `dist/` is generated: run
   `python skills/jbelly-ui/scripts/build_dist.py` and commit the result;
-  CI fails if `dist/` drifts.
+  `scripts/check.py` fails if `dist/` drifts.
 - A new rule needs a row in `references/sources.md` (research, design system
   or a measured run). A new "AI tell" goes in `references/anti-patterns.md`
   and, if a script can check it, in `scripts/preflight.py`.
@@ -42,7 +42,8 @@ run you share makes the next version better.
   design. Prefer a script (deterministic) to a rule the model must remember.
 - Never add code, CSS, images, fonts or icons from commercial templates or
   from other skills; restate rules in your own words and cite the source.
-- Run `python tests/smoke.py` before a pull request.
+- Run `python scripts/check.py` before a pull request and put its table in the description: no CI
+  service runs here, so nothing else will.
 
 ## Forking
 
